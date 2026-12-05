@@ -9,7 +9,7 @@ clickhouse:
       size: 5Gi
   persistence:
     storageClass: rook-cephfs-heavy-delete
-    size: 18Gi
+    size: 25Gi
 
 signoz:
   persistence:
