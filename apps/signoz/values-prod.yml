@@ -10,51 +10,6 @@ clickhouse:
   persistence:
     storageClass: rook-cephfs-heavy-delete
     size: 40Gi
-  # ClickHouse's own diagnostic tables filled the data volume on 2026-12-16 and stopped all ingest.
-  # This replaces the chart's file of the same name: the noisiest tables are off, the rest keep 3 days.
-  files:
-    config.d/system_log.xml: |
-      <clickhouse>
-        <zookeeper_log remove="1"/>
-        <aggregated_zookeeper_log remove="1"/>
-        <processors_profile_log remove="1"/>
-        <query_log>
-          <ttl>event_date + INTERVAL 3 DAY DELETE</ttl>
-        </query_log>
-        <query_views_log>
-          <ttl>event_date + INTERVAL 3 DAY DELETE</ttl>
-        </query_views_log>
-        <trace_log>
-          <ttl>event_date + INTERVAL 3 DAY DELETE</ttl>
-        </trace_log>
-        <part_log>
-          <ttl>event_date + INTERVAL 3 DAY DELETE</ttl>
-        </part_log>
-        <metric_log>
-          <ttl>event_date + INTERVAL 3 DAY DELETE</ttl>
-        </metric_log>
-        <asynchronous_metric_log>
-          <ttl>event_date + INTERVAL 3 DAY DELETE</ttl>
-        </asynchronous_metric_log>
-        <background_schedule_pool_log>
-          <ttl>event_date + INTERVAL 3 DAY DELETE</ttl>
-        </background_schedule_pool_log>
-        <session_log>
-          <ttl>event_date + INTERVAL 3 DAY DELETE</ttl>
-        </session_log>
-        <text_log>
-          <ttl>event_date + INTERVAL 3 DAY DELETE</ttl>
-        </text_log>
-        <latency_log>
-          <ttl>event_date + INTERVAL 3 DAY DELETE</ttl>
-        </latency_log>
-        <error_log>
-          <ttl>event_date + INTERVAL 7 DAY DELETE</ttl>
-        </error_log>
-        <query_metric_log>
-          <ttl>event_date + INTERVAL 3 DAY DELETE</ttl>
-        </query_metric_log>
-      </clickhouse>
 
 signoz:
   persistence:
