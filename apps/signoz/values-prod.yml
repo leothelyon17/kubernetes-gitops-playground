@@ -10,6 +10,62 @@ clickhouse:
   persistence:
     storageClass: rook-cephfs-heavy-delete
     size: 40Gi
+  # ClickHouse's own diagnostic tables filled the data volume on 2026-12-16 and stopped all ingest.
+  # This replaces the chart's file of the same name (keep the chart's first four entries).
+  # The clickhouse-operator already defines query_log, part_log, trace_log, metric_log,
+  # asynchronous_metric_log, zookeeper_log and processors_profile_log with an <engine> in
+  # config.d/01-clickhouse-*.xml. A <ttl> merged into those crash-loops the server (Code 36), so
+  # each one is either replaced whole (replace="1", TTL inside <engine>) or removed (remove="1").
+  # Changing a table renames the old one to system.<table>_N on restart; drop those by hand.
+  files:
+    config.d/system_log.xml: |
+      <clickhouse>
+        <text_log>
+          <ttl>event_date + INTERVAL 3 DAY DELETE</ttl>
+        </text_log>
+        <latency_log>
+          <ttl>event_date + INTERVAL 3 DAY DELETE</ttl>
+        </latency_log>
+        <error_log>
+          <ttl>event_date + INTERVAL 7 DAY DELETE</ttl>
+        </error_log>
+        <query_metric_log>
+          <ttl>event_date + INTERVAL 3 DAY DELETE</ttl>
+        </query_metric_log>
+        <zookeeper_log remove="1"/>
+        <aggregated_zookeeper_log remove="1"/>
+        <processors_profile_log remove="1"/>
+        <query_log replace="1">
+          <database>system</database>
+          <table>query_log</table>
+          <engine>Engine = MergeTree PARTITION BY event_date ORDER BY event_time TTL event_date + interval 3 day</engine>
+          <flush_interval_milliseconds>7500</flush_interval_milliseconds>
+        </query_log>
+        <part_log replace="1">
+          <database>system</database>
+          <table>part_log</table>
+          <engine>Engine = MergeTree PARTITION BY event_date ORDER BY event_time TTL event_date + interval 3 day</engine>
+          <flush_interval_milliseconds>7500</flush_interval_milliseconds>
+        </part_log>
+        <trace_log replace="1">
+          <database>system</database>
+          <table>trace_log</table>
+          <engine>Engine = MergeTree PARTITION BY event_date ORDER BY event_time TTL event_date + interval 3 day</engine>
+          <flush_interval_milliseconds>7500</flush_interval_milliseconds>
+        </trace_log>
+        <metric_log replace="1">
+          <database>system</database>
+          <table>metric_log</table>
+          <engine>Engine = MergeTree PARTITION BY event_date ORDER BY event_time TTL event_date + interval 7 day</engine>
+          <flush_interval_milliseconds>7500</flush_interval_milliseconds>
+        </metric_log>
+        <asynchronous_metric_log replace="1">
+          <database>system</database>
+          <table>asynchronous_metric_log</table>
+          <engine>Engine = MergeTree PARTITION BY event_date ORDER BY event_time TTL event_date + interval 7 day</engine>
+          <flush_interval_milliseconds>7500</flush_interval_milliseconds>
+        </asynchronous_metric_log>
+      </clickhouse>
 
 signoz:
   persistence:
