@@ -11,3 +11,15 @@ spec:
     - enp129s0.1
   ipAddressPools:
   - prod-traefik-pool
+  # node5-un is only on VLAN 4 and cannot answer for this VLAN 1 address, so it is left out.
+  nodeSelectors:
+  - matchLabels:
+      kubernetes.io/hostname: fedora-prod-node1
+  - matchLabels:
+      kubernetes.io/hostname: fedora-prod-node2
+  - matchLabels:
+      kubernetes.io/hostname: fedora-prod-node3
+  - matchLabels:
+      kubernetes.io/hostname: rocky9-prod-node4-sc
+  - matchLabels:
+      kubernetes.io/hostname: fedora-prod-node6-sm
