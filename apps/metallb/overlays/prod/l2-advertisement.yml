@@ -4,5 +4,10 @@ metadata:
   name: l2-ip
   namespace: metallb-prod
 spec:
+  # Only the interfaces that carry this pool today, so no hosting interface (hosting6) ever answers for it.
+  interfaces:
+    - eno1
+    - enp1s0
+    - enp129s0.1
   ipAddressPools:
   - prod-traefik-pool

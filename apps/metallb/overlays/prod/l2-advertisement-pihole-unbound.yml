@@ -5,6 +5,10 @@ metadata:
   name: pihole-unbound-adv
   namespace: metallb-prod
 spec:
+  # Only the interfaces that carry this pool today, so no hosting interface (hosting6) ever answers for it.
+  interfaces:
+    - enp129s0.4
+    - enp1s0
   ipAddressPools:
     - pihole-unbound-pool
   nodeSelectors:
