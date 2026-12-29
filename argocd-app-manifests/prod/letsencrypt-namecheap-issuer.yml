@@ -1,0 +1,23 @@
+---
+# Let's Encrypt ClusterIssuers that use the Namecheap webhook. Same pinned third-party repository as the webhook.
+# This repository is public: set the ACME account email before applying, and do not commit it.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: letsencrypt-namecheap-issuer
+  namespace: argocd
+spec:
+  project: prod-home
+  source:
+    repoURL: https://github.com/whindes/cert-manager-webhook-namecheap.git
+    targetRevision: 00f498d81cd21cb1ec1af2bee860ea100ab00357
+    path: deploy/letsencrypt-namecheap-issuer
+    helm:
+      parameters:
+        - name: email
+          value: SET_ACME_EMAIL_BEFORE_APPLYING
+        - name: secret
+          value: cert-manager-prod-secrets
+  destination:
+    server: https://prod-kube-vip.jjland.local:6443
+    namespace: cert-manager-prod

@@ -1,0 +1,26 @@
+---
+# cert-manager DNS-01 webhook for Namecheap. Third-party chart and image that rewrite the whole DNS zone, so both are
+# pinned: read the upstream diff before moving either pin.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: namecheap-webhook
+  namespace: argocd
+spec:
+  project: prod-home
+  source:
+    repoURL: https://github.com/whindes/cert-manager-webhook-namecheap.git
+    targetRevision: 00f498d81cd21cb1ec1af2bee860ea100ab00357
+    path: deploy/cert-manager-webhook-namecheap
+    helm:
+      parameters:
+        - name: certManager.namespace
+          value: cert-manager-prod
+        - name: image.tag
+          value: 0.1.3@sha256:e79a97790877ed847477da2d668c6c2b16d6083502f386a68298552c5c359f31
+  destination:
+    server: https://prod-kube-vip.jjland.local:6443
+    namespace: cert-manager-prod
+  syncPolicy:
+    syncOptions:
+      - CreateNamespace=true
