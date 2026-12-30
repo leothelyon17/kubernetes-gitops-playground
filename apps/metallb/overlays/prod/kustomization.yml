@@ -5,3 +5,5 @@ resources:
   - l2-advertisement-pihole-unbound.yml
   - ip-address-pool-unifi-controller.yml
   - l2-advertisement-unifi-controller.yml
+  - ip-address-pool-public-hosting.yml
+  - l2-advertisement-public-hosting.yml
