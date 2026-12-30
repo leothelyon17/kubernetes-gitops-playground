@@ -1,0 +1,17 @@
+# INIT-015/SPEC-006: one address for the public HTTPS listener on the isolated hosting segment. Never assigned
+# automatically, and usable only by Services with this label in the public-edge namespace.
+apiVersion: metallb.io/v1beta1
+kind: IPAddressPool
+metadata:
+  name: public-hosting
+  namespace: metallb-prod
+spec:
+  addresses:
+    - 192.168.106.10/32
+  autoAssign: false
+  serviceAllocation:
+    namespaces:
+      - public-edge
+    serviceSelectors:
+      - matchLabels:
+          app.kubernetes.io/name: public-edge-proxy
