@@ -11,6 +11,5 @@ resources:
   - rb-heimdall-prod.yml
   - rb-skillserver-prod.yml
   - rb-pihole-unbound-prod.yml
-  - rb-overseerr-app-prod.yml
   - sa.yml
   - ingress-route.yml
