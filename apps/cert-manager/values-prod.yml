@@ -1,2 +1,7 @@
 crds:
   enabled: true
+# SigNoz's k8s-infra collector (apps/signoz/k8s-infra/values-prod.yml) scrapes pods that carry these annotations.
+# They give it the controller's certificate readiness, expiry and renewal metrics.
+podAnnotations:
+  signoz.io/scrape: "true"
+  signoz.io/port: "9402"
